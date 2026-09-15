@@ -23,17 +23,47 @@
 \alias{spikes.raw_mspct}
 \title{Spikes}
 \usage{
-spikes(x, z.threshold, max.spike.width, na.rm, ...)
+spikes(
+  x,
+  height.threshold,
+  z.threshold,
+  k,
+  spike.direction,
+  na.rm,
+  max.spike.width,
+  ...
+)
 
-\method{spikes}{default}(x, z.threshold = NA, max.spike.width = 8, na.rm = FALSE, ...)
+\method{spikes}{default}(
+  x,
+  height.threshold = NA,
+  z.threshold = NA,
+  k = NA,
+  spike.direction = NA,
+  na.rm = FALSE,
+  max.spike.width = NA,
+  ...
+)
 
-\method{spikes}{numeric}(x, z.threshold = NA, max.spike.width = 8, na.rm = FALSE, ...)
+\method{spikes}{numeric}(
+  x,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
+  na.rm = FALSE,
+  max.spike.width = NA,
+  ...
+)
 
 \method{spikes}{data.frame}(
   x,
-  z.threshold = 9,
-  max.spike.width = 8,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
   na.rm = FALSE,
+  max.spike.width = NA,
   ...,
   y.var.name = NULL,
   var.name = y.var.name
@@ -41,67 +71,106 @@ spikes(x, z.threshold, max.spike.width, na.rm, ...)
 
 \method{spikes}{generic_spct}(
   x,
-  z.threshold = 9,
-  max.spike.width = 8,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
   na.rm = FALSE,
+  max.spike.width = NA,
   var.name = NULL,
   ...
 )
 
 \method{spikes}{source_spct}(
   x,
-  z.threshold = 9,
-  max.spike.width = 8,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
   na.rm = FALSE,
+  max.spike.width = NA,
   unit.out = getOption("photobiology.radiation.unit", default = "energy"),
   ...
 )
 
 \method{spikes}{response_spct}(
   x,
-  z.threshold = 9,
-  max.spike.width = 8,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
   na.rm = FALSE,
+  max.spike.width = NA,
   unit.out = getOption("photobiology.radiation.unit", default = "energy"),
   ...
 )
 
 \method{spikes}{filter_spct}(
   x,
-  z.threshold = 9,
-  max.spike.width = 8,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
   na.rm = FALSE,
+  max.spike.width = NA,
   filter.qty = getOption("photobiology.filter.qty", default = "transmittance"),
   ...
 )
 
-\method{spikes}{reflector_spct}(x, z.threshold = 9, max.spike.width = 8, na.rm = FALSE, ...)
+\method{spikes}{reflector_spct}(
+  x,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
+  na.rm = FALSE,
+  max.spike.width = NA,
+  ...
+)
 
-\method{spikes}{solute_spct}(x, z.threshold = 9, max.spike.width = 8, na.rm = FALSE, ...)
+\method{spikes}{solute_spct}(
+  x,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
+  na.rm = FALSE,
+  max.spike.width = NA,
+  ...
+)
 
 \method{spikes}{cps_spct}(
   x,
-  z.threshold = 9,
-  max.spike.width = 8,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
   na.rm = FALSE,
+  max.spike.width = NA,
   var.name = "cps",
   ...
 )
 
 \method{spikes}{raw_spct}(
   x,
-  z.threshold = 9,
-  max.spike.width = 8,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
   na.rm = FALSE,
+  max.spike.width = NA,
   var.name = "counts",
   ...
 )
 
 \method{spikes}{generic_mspct}(
   x,
-  z.threshold = 9,
-  max.spike.width = 8,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
   na.rm = FALSE,
+  max.spike.width = NA,
   ...,
   var.name = NULL,
   .parallel = FALSE,
@@ -110,9 +179,12 @@ spikes(x, z.threshold, max.spike.width, na.rm, ...)
 
 \method{spikes}{source_mspct}(
   x,
-  z.threshold = 9,
-  max.spike.width = 8,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
   na.rm = FALSE,
+  max.spike.width = NA,
   unit.out = getOption("photobiology.radiation.unit", default = "energy"),
   ...,
   .parallel = FALSE,
@@ -121,9 +193,12 @@ spikes(x, z.threshold, max.spike.width, na.rm, ...)
 
 \method{spikes}{response_mspct}(
   x,
-  z.threshold = 9,
-  max.spike.width = 8,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
   na.rm = FALSE,
+  max.spike.width = NA,
   unit.out = getOption("photobiology.radiation.unit", default = "energy"),
   ...,
   .parallel = FALSE,
@@ -132,9 +207,12 @@ spikes(x, z.threshold, max.spike.width, na.rm, ...)
 
 \method{spikes}{filter_mspct}(
   x,
-  z.threshold = 9,
-  max.spike.width = 8,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
   na.rm = FALSE,
+  max.spike.width = NA,
   filter.qty = getOption("photobiology.filter.qty", default = "transmittance"),
   ...,
   .parallel = FALSE,
@@ -143,9 +221,12 @@ spikes(x, z.threshold, max.spike.width, na.rm, ...)
 
 \method{spikes}{reflector_mspct}(
   x,
-  z.threshold = 9,
-  max.spike.width = 8,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
   na.rm = FALSE,
+  max.spike.width = NA,
   ...,
   .parallel = FALSE,
   .paropts = NULL
@@ -153,9 +234,12 @@ spikes(x, z.threshold, max.spike.width, na.rm, ...)
 
 \method{spikes}{solute_mspct}(
   x,
-  z.threshold = 9,
-  max.spike.width = 8,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
   na.rm = FALSE,
+  max.spike.width = NA,
   ...,
   .parallel = FALSE,
   .paropts = NULL
@@ -163,9 +247,12 @@ spikes(x, z.threshold, max.spike.width, na.rm, ...)
 
 \method{spikes}{cps_mspct}(
   x,
-  z.threshold = 9,
-  max.spike.width = 8,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
   na.rm = FALSE,
+  max.spike.width = NA,
   ...,
   var.name = "cps",
   .parallel = FALSE,
@@ -174,9 +261,12 @@ spikes(x, z.threshold, max.spike.width, na.rm, ...)
 
 \method{spikes}{raw_mspct}(
   x,
-  z.threshold = 9,
-  max.spike.width = 8,
+  height.threshold = 10,
+  z.threshold = 5,
+  k = 20,
+  spike.direction = "both",
   na.rm = FALSE,
+  max.spike.width = NA,
   ...,
   var.name = "counts",
   .parallel = FALSE,
@@ -184,16 +274,26 @@ spikes(x, z.threshold, max.spike.width, na.rm, ...)
 )
 }
 \arguments{
-\item{x}{an R object}
+\item{x}{numeric vector containing the data.}
 
-\item{z.threshold}{numeric Modified Z values larger than \code{z.threshold}
-are considered to correspond to spikes.}
+\item{height.threshold}{numeric The minimum height of spikes expressed
+relative to the median amplitude of the baseline local variation of
+\code{x}.}
 
-\item{max.spike.width}{integer Wider regions with high Z values are not
-detected as spikes.}
+\item{z.threshold}{numeric Modified local \eqn{Z} values larger than
+\code{z.threshold} are detected as boundaries of spikes.}
+
+\item{k}{integer width of median window used for smoothing; must be odd}
+
+\item{spike.direction}{character Controls the direction of spikes to be
+detected. Accepted arguments are \code{"up"}, \code{"down"},
+\code{"both"}.}
 
 \item{na.rm}{logical indicating whether \code{NA} values should be stripped
 before searching for spikes.}
+
+\item{max.spike.width}{integer The width of the widest spike to be detected,
+\code{NA} puts no limit.}
 
 \item{...}{ignored}
 
@@ -221,79 +321,79 @@ A subset of the object passed as argument to \code{x} with rows
 Function that returns a subset of an R object with observations corresponding
 to spikes. Spikes are values in spectra that are unusually high compared to
 neighbors. They are usually individual values or very short runs of similar
-"unusual" values. Spikes caused by cosmic radiation are a frequent problem in
-Raman spectra. Another source of spikes are "hot pixels" in CCD and diode
-arrays.
+"unusual" values.
 }
-\details{
-Spikes are detected based on a modified Z score calculated from the
-  differenced spectrum. The Z threshold used should be adjusted to the
-  characteristics of the input and desired sensitivity. The lower the
-  threshold the more stringent the test becomes, resulting in most cases in
-  more spikes being detected. A modified version of the algorithm is used if
-  a value different from \code{NULL} is passed as argument to
-  \code{max.spike.width}. In such a case, an additional step filters out
-  broader spikes (or falsely detected steep slopes) from the returned values.
+\section{Spike detection}{
 
-  When the argument passed to \code{x} contains multiple spectra, the spikes
-  are searched for in each spectrum independently of other spectra.
+  Spikes are detected based on a modified \eqn{Z} score calculated
+  from the differenced spectrum. The \eqn{Z} threshold used should be
+  adjusted to the characteristics of the input and desired sensitivity. The
+  lower the threshold the more stringent the test becomes, with shorter
+  spikes being detected.
+
+  \strong{The algorithms assume a consistent step size for the underlying
+  independent variable, e.g., wavelength or time, and should not be applied
+  if the data do not fulfil this assumption, at least approximately. As
+  \code{find_spkikes()} operates on a single vector, checking this remains
+  the responsibility of calling functions or methods such as
+  \code{\link{spikes}()} and \code{\link{despike}()}.}
+
+  The algorithm uses running differences to detect abrupt changes in value,
+  compared to an estimate of the baseline variation of the differences,
+  approximating a baseline \eqn{Z} from MAD and a baseline value from the
+  median differences. Currently, a single estimate of MAD is used but running
+  medians, when possible, as baseline. This comparison detects running
+  differences that are unusually large, in most cases signalling a transition
+  between values near the baseline and far from it, in both directions.
+
+  Transitions into- and out of spikes are distinguished based on the median
+  of the non-differenced values, as a descriptor of the data baseline. As for
+  the median of the differences, a running median is used when possible.
+
+  This function thus detects the start and end of each spike, and
+  distinguishes upward and downward spikes.
+
+  \code{k} is the width in number of observations of the window used for
+  running median smoothing to extract the baseline. A value several times the
+  width of the broader spike but narrow enough to track broader peaks needs
+  to be manually set in most cases.
+
+  With \code{na.rm = TRUE}, \code{NA} values are omitted before searching for
+  spikes and set to \code{0L} in the returned vector.
+
+  If all spikes are guaranteed to be one observation-wide and either going up
+  or down from the baseline, it is possible to detect them based purely on
+  the \code{z.threshold} by passing \code{height.threshold = NA} and either
+  \code{spike.direction = "up"} or \code{spike.direction = "down"}, which
+  ensures very fast computation.
+
+  Parameters of the algorithm need to be adjusted depending on the data, so
+  inspection of returned values is needed together with adjustment by trial
+  and error of suitable values for \code{z.threshold},
+  \code{height.threshold}, and \code{k}.
+
+  Parameter \code{max.spike.width} searches for too wide spikes in the
+  output of the algorithms described above and ignores them. This is
+  possibly redundant, but maintained for partial backwards compatibility.
 }
-\section{Methods (by class)}{
-\itemize{
-\item \code{spikes(default)}: Default returning always NA.
 
-\item \code{spikes(numeric)}: Default function usable on numeric vectors.
-
-\item \code{spikes(data.frame)}: Method for "data.frame" objects.
-
-\item \code{spikes(generic_spct)}: Method for "generic_spct" objects.
-
-\item \code{spikes(source_spct)}: Method for "source_spct" objects.
-
-\item \code{spikes(response_spct)}: Method for "response_spct" objects.
-
-\item \code{spikes(filter_spct)}: Method for "filter_spct" objects.
-
-\item \code{spikes(reflector_spct)}: Method for "reflector_spct" objects.
-
-\item \code{spikes(solute_spct)}: Method for "solute_spct" objects.
-
-\item \code{spikes(cps_spct)}: Method for "cps_spct" objects.
-
-\item \code{spikes(raw_spct)}: Method for "raw_spct" objects.
-
-\item \code{spikes(generic_mspct)}: Method for "generic_mspct" objects.
-
-\item \code{spikes(source_mspct)}: Method for "source_mspct" objects.
-
-\item \code{spikes(response_mspct)}: Method for "cps_mspct" objects.
-
-\item \code{spikes(filter_mspct)}: Method for "filter_mspct" objects.
-
-\item \code{spikes(reflector_mspct)}: Method for "reflector_mspct" objects.
-
-\item \code{spikes(solute_mspct)}: Method for "solute_mspct" objects.
-
-\item \code{spikes(cps_mspct)}: Method for "cps_mspct" objects.
-
-\item \code{spikes(raw_mspct)}: Method for "raw_mspct" objects.
-
-}}
 \examples{
 spikes(sun.spct)
 
 }
 \seealso{
-See the documentation for \code{\link{find_spikes}} for details of
-  the algorithm and implementation.
+See \code{\link{find_spikes}()} for locating spikes in a vector,
+  \code{\link{despike}()} for replacement of spikes by interpolation in
+  spectra and and \code{\link{replace_bad_pixs}()} for replacing by
+  interpolation missing or bad values in a vector.
 
-Other peaks and valleys functions: 
-\code{\link{find_peaks}()},
-\code{\link{find_spikes}()},
-\code{\link{get_peaks}()},
-\code{\link{peaks}()},
-\code{\link{replace_bad_pixs}()},
-\code{\link{valleys}()},
-\code{\link{wls_at_target}()}
+Other peaks and valleys functions:
+\code{\link[=find_peaks]{find_peaks()}},
+\code{\link[=find_spikes]{find_spikes()}},
+\code{\link[=get_peaks]{get_peaks()}},
+\code{\link[=peaks]{peaks()}},
+\code{\link[=replace_bad_pixs]{replace_bad_pixs()}},
+\code{\link[=valleys]{valleys()}},
+\code{\link[=wls_at_target]{wls_at_target()}}
 }
 \concept{peaks and valleys functions}

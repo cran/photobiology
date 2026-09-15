@@ -1,8 +1,8 @@
 Package: photobiology
 Type: Package
 Title: Photobiological Calculations
-Version: 0.14.2
-Date: 2026-03-14
+Version: 0.14.3
+Date: 2026-09-14
 Authors@R: 
    c(
     person("Pedro J.", "Aphalo", email = "pedro.aphalo@helsinki.fi", role = c("aut", "cre"), comment = c(ORCID = "0000-0003-3385-972X")),
@@ -27,17 +27,18 @@ Imports: stats, grDevices, polynom (>= 1.4-1), tibble (>= 3.2.0),
         (>= 1.3-3), zoo (>= 1.8-12), rlang (>= 1.1.4)
 Suggests: knitr (>= 1.48), rmarkdown (>= 2.27), testthat (>= 3.2.1),
         roxygen2 (>= 7.3.2), lutz (>= 0.3.2), covr (>= 3.6.0)
-LazyLoad: yes
-LazyData: yes
+LazyLoad: true
+LazyData: true
 ByteCompile: true
 URL: https://docs.r4photobiology.info/photobiology/,
         https://github.com/aphalo/photobiology
 BugReports: https://github.com/aphalo/photobiology/issues
 Encoding: UTF-8
-RoxygenNote: 7.3.3
 VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.0
+Config/Needs/website: rmarkdown
 NeedsCompilation: no
-Packaged: 2026-03-14 23:52:00 UTC; aphalo
+Packaged: 2026-09-14 20:31:13 UTC; aphalo
 Author: Pedro J. Aphalo [aut, cre] (ORCID:
     <https://orcid.org/0000-0003-3385-972X>),
   Titta K. Kotilainen [ctb] (ORCID:
@@ -45,4 +46,4 @@ Author: Pedro J. Aphalo [aut, cre] (ORCID:
   Glenn Davis [ctb],
   Agnese Fazio [ctb]
 Repository: CRAN
-Date/Publication: 2026-03-15 06:10:19 UTC
+Date/Publication: 2026-09-15 02:20:02 UTC
