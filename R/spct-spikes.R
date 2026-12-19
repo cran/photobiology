@@ -56,9 +56,10 @@
 #'   and error of suitable values for \code{z.threshold},
 #'   \code{height.threshold}, and \code{k}.
 #'
-#'   Parameter \code{max.spike.width} searches for too wide spikes in the
-#'   output of the algorithms described above and ignores them. This is
-#'   possibly redundant, but maintained for partial backwards compatibility.
+#'   The argument to parameter \code{max.spike.width} is used in a final stage
+#'   to discard spikes detected by the algorithms described above but considered
+#'   to be too wide (as a run of successive observations, i.e., detector pixels
+#'   in the case of array spectrometers).
 #'
 #' @param x numeric vector containing the data.
 #' @param x.is.delta logical Flag indicating whether \code{x} contains
@@ -76,8 +77,8 @@
 #'   and otherwise a logical one.
 #' @param na.rm logical indicating whether \code{NA} values should be stripped
 #'   before searching for spikes.
-#' @param max.spike.width integer The width of the widest spike to be detected,
-#'   \code{NA} puts no limit.
+#' @param max.spike.width integer Sets an upper limit to the width in "pixels"
+#'   of the features detected as spikes. \code{NA}, the default, sets no limit.
 #'
 #' @return An integer vector of the same length as \code{x}. Values that are
 #'   \code{0}, \code{+1} or \code{-1} corresponding to no-spike, upwards-spike,
@@ -659,7 +660,7 @@ despike.generic_spct <-
                        y.var.name = y.var.name,
                        var.name = var.name,
                        ...)
-      return(rbindspct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
+      return(rbind_spct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
     }
 
     if (!check_wl_stepsize(x, span = 15, min.stepsize = 3)) {
@@ -734,7 +735,7 @@ despike.source_spct <-
                        max.spike.width = max.spike.width,
                        unit.out = unit.out,
                        ...)
-      return(rbindspct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
+      return(rbind_spct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
     }
 
     if (unit.out == "energy") {
@@ -801,7 +802,7 @@ despike.response_spct <-
                        max.spike.width = max.spike.width,
                        unit.out = unit.out,
                        ...)
-      return(rbindspct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
+      return(rbind_spct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
     }
 
     if (unit.out == "energy") {
@@ -870,7 +871,7 @@ despike.filter_spct <-
                        max.spike.width = max.spike.width,
                        filter.qty = filter.qty,
                        ...)
-      return(rbindspct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
+      return(rbind_spct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
     }
 
     if (filter.qty == "transmittance") {
@@ -936,7 +937,7 @@ despike.reflector_spct <- function(x,
                      na.rm = na.rm,
                      max.spike.width = max.spike.width,
                      ...)
-    return(rbindspct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
+    return(rbind_spct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
   }
 
   if (!check_wl_stepsize(x, span = 15, min.stepsize = 3)) {
@@ -990,7 +991,7 @@ despike.solute_spct <-
                        na.rm = na.rm,
                        max.spike.width = max.spike.width,
                        ...)
-      return(rbindspct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
+      return(rbind_spct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
     }
 
     if (!check_wl_stepsize(x, span = 15, min.stepsize = 3)) {
@@ -1049,7 +1050,7 @@ despike.cps_spct <- function(x,
                      na.rm = na.rm,
                      max.spike.width = max.spike.width,
                      ...)
-    return(rbindspct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
+    return(rbind_spct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
   }
 
   if (!check_wl_stepsize(x, span = 15, min.stepsize = 3)) {
@@ -1105,7 +1106,7 @@ despike.raw_spct <- function(x,
                      na.rm = na.rm,
                      max.spike.width = max.spike.width,
                      ...)
-    return(rbindspct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
+    return(rbind_spct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
   }
 
   if (!check_wl_stepsize(x, span = 15, min.stepsize = 3)) {
@@ -1533,7 +1534,7 @@ spikes.generic_spct <-
                       max.spike.width = max.spike.width,
                       var.name = var.name,
                       ...)
-      return(rbindspct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
+      return(rbind_spct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
     }
 
     if (!check_wl_stepsize(x, span = 15, min.stepsize = 3)) {
@@ -1596,7 +1597,7 @@ spikes.source_spct <-
                       max.spike.width = max.spike.width,
                       unit.out = unit.out,
                       ...)
-      return(rbindspct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
+      return(rbind_spct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
     }
 
     if (!check_wl_stepsize(x, span = 15, min.stepsize = 3)) {
@@ -1655,7 +1656,7 @@ spikes.response_spct <-
                       max.spike.width = max.spike.width,
                       unit.out = unit.out,
                       ...)
-      return(rbindspct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
+      return(rbind_spct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
     }
 
     if (!check_wl_stepsize(x, span = 15, min.stepsize = 3)) {
@@ -1716,7 +1717,7 @@ spikes.filter_spct <-
                       max.spike.width = max.spike.width,
                       filter.qty = filter.qty,
                       ...)
-      return(rbindspct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
+      return(rbind_spct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
     }
 
     if (!check_wl_stepsize(x, span = 15, min.stepsize = 3)) {
@@ -1771,7 +1772,7 @@ spikes.reflector_spct <- function(x,
                     na.rm = na.rm,
                     max.spike.width = max.spike.width,
                     ...)
-    return(rbindspct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
+    return(rbind_spct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
   }
 
   if (!check_wl_stepsize(x, span = 15, min.stepsize = 3)) {
@@ -1818,7 +1819,7 @@ spikes.solute_spct <-
                       na.rm = na.rm,
                       max.spike.width = max.spike.width,
                       ...)
-      return(rbindspct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
+      return(rbind_spct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
     }
 
     if (!check_wl_stepsize(x, span = 15, min.stepsize = 3)) {
@@ -1873,7 +1874,7 @@ spikes.cps_spct <- function(x,
                     max.spike.width = max.spike.width,
                     var.name = var.name,
                     ...)
-    return(rbindspct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
+    return(rbind_spct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
   }
 
   if (!check_wl_stepsize(x, span = 15, min.stepsize = 3)) {
@@ -1921,7 +1922,7 @@ spikes.raw_spct <- function(x,
                     max.spike.width = max.spike.width,
                     var.name = var.name,
                     ...)
-    return(rbindspct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
+    return(rbind_spct(mspct, idfactor = getIdFactor(x), attrs.simplify = TRUE))
   }
 
   check_wl_stepsize(x, span = 15, min.stepsize = 3)
